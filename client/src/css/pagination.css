@@ -1,0 +1,69 @@
+.wrapper-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: end;
+  gap: 10px;
+}
+
+.btn-prev,
+.btn-next {
+  position: relative;
+  background-color: rgba(200, 0, 0, 0.701);
+  transition: all 0.3s;
+  cursor: pointer;
+  width: 35px;
+  height: 35px;
+  border-radius: 4px;
+  border: none;
+}
+
+.btn-next {
+  transform: rotateY(180deg);
+}
+
+.img-arrow {
+  width: 100%;
+}
+
+.img-arrow.left {
+  transform: rotate(180deg);
+}
+
+.btn-prev:active {
+  transform: scale(0.91);
+  box-shadow: 0 0 8px rgb(255, 255, 255);
+}
+
+.btn-next:active {
+  transform: scale(0.91) rotateY(180deg);
+  box-shadow: 0 0 8px rgb(255, 255, 255);
+}
+
+.wrapper-stranica {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: grey;
+}
+
+.arrow-pagin {
+  position: absolute;
+  top: 16px;
+  left: 10px;
+  background-color: rgb(255, 255, 255);
+  width: 20px;
+  height: 3px;
+  border-radius: 10px;
+}
+
+.arrow-pagin:nth-child(1) {
+  transform: rotate(35deg) translateY(6px);
+}
+
+.arrow-pagin:nth-child(2) {
+  transform: rotate(-35deg) translateY(-6px);
+}
+
+.pages {
+  color: #c2c2c2;
+}

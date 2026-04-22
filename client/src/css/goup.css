@@ -1,0 +1,39 @@
+.wrapper-goup {
+  transition: all 0.3s;
+  cursor: pointer;
+  background-color: rgb(209, 207, 207);
+  position: fixed;
+  top: 70%;
+  z-index: 2000;
+  left: 20px;
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+}
+
+.arrows {
+  position: absolute;
+  top: 20%;
+  left: 17.5px;
+  background-color: rgb(235, 19, 19);
+  width: 3px;
+  height: 60%;
+  border-radius: 10px;
+}
+
+.arrows:nth-child(1) {
+  transform: rotate(35deg) translateX(-7px);
+}
+
+.arrows:nth-child(2) {
+  height: 70%;
+}
+
+.arrows:nth-child(3) {
+  transform: rotate(-35deg) translateX(7px);
+}
+
+.wrapper-goup:hover {
+  background-color: rgb(228, 224, 224);
+  box-shadow: 0 0 4px rgb(233, 233, 233);
+}

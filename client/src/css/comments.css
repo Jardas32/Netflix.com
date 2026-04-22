@@ -1,0 +1,173 @@
+.wrapper-block-reviews {
+  width: 100%;
+  min-height: 300px;
+  padding: 30px;
+}
+
+.text-reviews {
+  width: 100%;
+  font-size: 18px;
+  color: #bbbbbb;
+  font-family: "Roboto", sans-serif;
+  font-weight: bold;
+}
+
+.wrapper-reviews {
+  max-width: 600px;
+  width: 100%;
+  margin-top: 20px;
+  display: grid;
+  gap: 20px;
+}
+
+.btn-open-new-reviews {
+  transition: all 0.3s;
+  cursor: pointer;
+  background-color: #161616;
+  color: grey;
+  padding: 8px;
+  border: 1px solid rgb(44, 42, 42);
+  border-radius: 3px;
+}
+
+.btn-open-new-reviews:hover {
+  background-color: #222121;
+  color: rgb(241, 241, 241);
+}
+
+.text-satatus {
+  margin-top: 20px;
+  color: grey;
+}
+
+/* New reviews */
+.form-reviews {
+  border-top-left-radius: 0;
+  border-radius: 6px;
+  display: grid;
+  gap: 20px;
+}
+
+.form-reviews textarea {
+  background-color: #161616;
+  color: grey;
+  width: 100%;
+  resize: vertical;
+  border: 1px solid rgb(44, 42, 42);
+  padding: 10px;
+  outline: none;
+  border-radius: 3px;
+}
+
+.wrapper-btn-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.wrapper-btn-name input {
+  background-color: #161616;
+  color: grey;
+  padding: 10px;
+  border: 1px solid rgb(44, 42, 42);
+  border-radius: 3px;
+  outline: none;
+}
+
+.wrapper-btn-name input[type="submit"] {
+  transition: all 0.3s;
+  cursor: pointer;
+  color: grey;
+}
+
+.wrapper-btn-name input[type="submit"]:hover {
+  background-color: #084703;
+  color: rgb(255, 255, 255);
+}
+
+.text-comments-empty {
+  font-size: 16px;
+  color: #535353;
+  font-family: "Roboto", sans-serif;
+  font-weight: bold;
+}
+
+/* All reviews */
+.list-reviews {
+  list-style: none;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reviews {
+  width: 100%;
+  min-height: 100px;
+  background-color: rgb(26, 24, 24);
+  border: 1px solid rgb(44, 42, 42);
+  padding: 10px;
+  border-radius: 6px;
+  border-top-left-radius: 0;
+  display: grid;
+}
+
+.wrapper-name-date {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.name-reviews {
+  color: #bbbbbb;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.wrapper-data {
+  display: flex;
+  align-items: center;
+  color: #616161;
+  font-size: 12px;
+}
+
+.wrapper-data span:nth-child(1) {
+  padding: 0 6px;
+}
+
+.wrapper-data span:nth-child(2) {
+  padding: 0 6px;
+  border-left: 1px solid rgb(89, 89, 89);
+}
+
+.message-reviews {
+  color: grey;
+  font-size: 15px;
+  font-family: "Roboto", sans-serif;
+  line-height: 18px;
+}
+
+.wrapper-btn-show {
+  max-width: 600px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-show-reviews {
+  margin-top: 20px;
+  transition: all 0.3s;
+  cursor: pointer;
+  background-color: #161616;
+  color: grey;
+  padding: 8px;
+  border: 1px solid rgb(44, 42, 42);
+  border-radius: 3px;
+}
+
+.btn-show-reviews:hover {
+  background-color: #222121;
+  color: rgb(241, 241, 241);
+}

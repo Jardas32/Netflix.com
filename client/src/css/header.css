@@ -1,0 +1,159 @@
+.wrapper-header {
+  background-color: transparent;
+  width: 100%;
+  padding: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wrapper-header.active {
+  position: fixed;
+  top: 0;
+  left: 0;
+  background-color: rgb(0, 0, 0) !important;
+  box-shadow: 0 0 8px rgb(61, 60, 60);
+}
+
+.logo {
+  cursor: pointer;
+  width: 140px;
+}
+
+.wrapper-search {
+  background-color: rgba(0, 0, 0, 0.471);
+  display: flex;
+  align-items: center;
+  border: 2px solid rgb(55, 55, 55);
+  border-radius: 6px;
+  padding: 5px 15px;
+  gap: 10px;
+}
+
+.wrapper-header input {
+  background-color: transparent;
+  color: red;
+  transition: all 0.3s;
+  width: 207px;
+  outline: none;
+  border: none;
+  font-family: Arial, Helvetica, sans-serif;
+  letter-spacing: 1px;
+}
+
+.wrapper-header input::placeholder {
+  font-family: Arial, Helvetica, sans-serif;
+  color: rgb(177, 177, 177);
+  letter-spacing: 1px;
+}
+
+.wrapper-header input:focus {
+  width: 250px;
+}
+
+.btn-search {
+  transition: all 0.3s;
+  cursor: pointer;
+  background-color: rgb(200, 0, 0);
+  color: #fff;
+  border: none;
+  padding: 6px 15px;
+  border-radius: 4px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.btn-search:hover {
+  background-color: rgb(183, 0, 0);
+}
+
+.btn-login {
+  text-decoration: none;
+  transition: all 0.3s;
+  cursor: pointer;
+  background-color: rgb(200, 0, 0);
+  color: #fff;
+  border: none;
+  padding: 6px 15px;
+  border-radius: 4px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.btn-login:hover {
+  background-color: rgb(183, 0, 0);
+}
+
+/* user */
+.wrapper-user {
+  position: relative;
+  transition: all 0.3s;
+  cursor: pointer;
+  background-color: rgb(200, 0, 0);
+  border-radius: 4px;
+}
+
+.title-user {
+  color: #fff;
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+}
+
+.title-user span {
+  color: rgb(255, 255, 255);
+  font-size: 14px;
+}
+
+.btn-open {
+  padding: 6px 15px;
+  border-radius: 4px;
+}
+
+.btn-open:hover {
+  background-color: rgb(183, 0, 0);
+}
+
+.logout {
+  text-align: center;
+  width: 100%;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: rgb(252, 214, 214);
+  color: rgb(183, 0, 0);
+  padding: 6px 15px;
+  cursor: pointer;
+  opacity: 0;
+  font-family: "Roboto", sans-serif;
+  font-weight: 500;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: all 0.3s ease;
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+  border-radius: 4px;
+}
+
+.logout.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.logout:hover {
+  background-color: rgb(255, 237, 237);
+}
+
+@media (max-width: 768px) {
+  .wrapper-header {
+    gap: 20px !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+  }
+}
+
+@media (max-width: 375px) {
+   
+}
