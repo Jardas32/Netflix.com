@@ -11,7 +11,7 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path={`/movie/:id`} element={<Moviepage />} />
+      <Route path={`/movie/:title`} element={<Moviepage />} />
       <Route path="/login" element={<Login />} />
       <Route path="/registration" element={<Register />} />
     </Routes>

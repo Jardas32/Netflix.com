@@ -6,27 +6,17 @@ import "../css/moviepage.css";
 
 function Moviepage() {
   const [movie, setMovie] = useState(null);
-  const { id } = useParams();
-  const { openComments, setOpenComments, navigate } = useAuthContext();
-
-  const getCurrentMovie = async () => {
-    try {
-      const resMovies = await fetch(`http://localhost:5000/api/movie/${id}`);
-
-      const data = await resMovies.json();
-
-      if (!resMovies.ok) {
-        console.log(data.msg);
-      }
-      setMovie(data);
-    } catch (err) {
-      console.log(err);
-    }
-  };
+  const { title } = useParams();
+  const { openComments, setOpenComments, navigate, setMovies, movies } =
+    useAuthContext();
 
   useEffect(() => {
-    getCurrentMovie();
-  }, [id]);
+    if (!movies || movies.length === 0) return;
+    const currentMovie = movies.find((movie) => movie.name === title);
+    setMovie(currentMovie || null);
+  }, [title, movies]);
+
+  console.log(movie);
 
   if (!movie) {
     return <p className="loading">Загрузка...</p>;
@@ -45,16 +35,21 @@ function Moviepage() {
         </button>
         <div
           className="movie-banner"
-          style={{ backgroundImage: `url(${movie.poster})` }}
+          style={{ backgroundImage: `url(${movie.image.original})` }}
         >
           <div className="overlay"></div>
           <div className="movie-info">
-            <h1 className="movie-title">{movie.title.toUpperCase()}</h1>
+            <h1 className="movie-title">{movie.name.toUpperCase()}</h1>
             <p className="movie-details">
-              <span>Год: {new Date(movie.relase_data).getFullYear()}</span>
-              <span>Жанр: {movie.genre}</span>
+              <span>Год: {movie.ended}</span>
+              <span>Жанр: {movie.genres[0]}</span>
             </p>
-            <p className="movie-description">{movie.description}</p>
+            <p className="movie-description">
+              {movie.summary
+                .replace(/<[^>]*>/g, "")
+                .replace(/\s+/g, " ")
+                .trim()}
+            </p>
           </div>
         </div>
       </div>
@@ -65,7 +60,7 @@ function Moviepage() {
             className="video"
             width="100%"
             height="100%"
-            src={movie.triler.replace("watch?v=", "embed/")}
+            src="..."
             title="Trailer"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen

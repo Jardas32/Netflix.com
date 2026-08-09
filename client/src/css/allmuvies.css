@@ -94,10 +94,13 @@
 }
 
 .desc {
+  width: 100%;
   color: #bbbbbb;
   font-size: 18px;
   font-family: "Roboto", sans-serif;
-  letter-spacing: 1px;
+  line-height: 22px;
+  text-align: justify;
+  hyphens: auto;
 }
 
 .wrapper-muvie-info {

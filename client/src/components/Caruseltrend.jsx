@@ -29,15 +29,15 @@ function Caruseltrend({ carusel }) {
         <div ref={caruselRef} className="carusel">
           {carusel.slice(45, 57).map((movie, i) => (
             <Link
-              to={`/movie/${movie.id}`}
-              style={{ backgroundImage: `url(${movie.poster})` }}
+              to={`/movie/${encodeURIComponent(movie.name)}`}
+              style={{ backgroundImage: `url(${movie.image.medium})` }}
               key={movie.id}
               className="card-trend"
             >
               <div className="wrapper-poster-carusel">
-                <img src={movie.poster} alt="img" className="imgCard" />
+                <img src={movie.image.medium} alt="img" className="imgCard" />
               </div>
-              <h4 className="title-carusel">{movie.title}</h4>
+              <h4 className="title-carusel">{movie.name}</h4>
               <span className="cardCount">{i + 1}</span>
             </Link>
           ))}

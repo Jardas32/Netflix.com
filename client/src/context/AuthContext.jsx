@@ -5,25 +5,40 @@ const AuthContext = createContext();
 
 function AuthProvider({ children }) {
   const navigate = useNavigate();
+
   const [query, setQuery] = useState("");
   const [user, setUser] = useState(null);
   const [openLogout, setOpenLogout] = useState(false);
+
   const [forms, setForms] = useState({
     name: "",
     email: "",
     password: "",
   });
+
   const [currentPage, setCurrentPage] = useState(() => {
     const getPage = localStorage.getItem("currnetPage");
     return getPage ? Number(getPage) : 1;
   });
+
   const [status, setStatus] = useState(null);
+
+  // Все фильмы
+  const [allMovies, setAllMovies] = useState([]);
+
+  // Фильмы, которые сейчас показываем
   const [movies, setMovies] = useState([]);
+
   const [carusel, setCarusel] = useState([]);
+
   const [loads, setLoads] = useState(true);
+
   const [footerInfo, setFooterInfo] = useState([]);
+
   const [comments, setComments] = useState([]);
+
   const [openComments, setOpenComments] = useState(false);
+
   const [formComments, setFormComments] = useState({
     message: "",
     username: "",
@@ -34,40 +49,56 @@ function AuthProvider({ children }) {
     localStorage.setItem("currnetPage", currentPage);
   }, [currentPage]);
 
+  const BASE_URL = "https://api.tvmaze.com/shows";
+
+  // =========================
+  // GET MOVIES
+  // =========================
+
   const getMovies = async () => {
     setLoads(true);
 
     try {
-      const res = await fetch("http://localhost:5000/api/movies");
-
-      //  carusel
-      const respons = await fetch("http://localhost:5000/api/carusel/movies");
+      const res = await fetch(BASE_URL);
 
       if (!res.ok) {
-        const dataError = await res.json();
-        console.log(dataError);
+        throw new Error(`HTTP error: ${res.status}`);
       }
 
       const data = await res.json();
-      setTimeout(() => {
-        setMovies(data);
-        setLoads(false);
-      }, 1500);
 
-      //  carusel
-      const dataCarusel = await respons.json();
-      setCarusel(dataCarusel);
+      // Убираем фильмы без жанров
+      const dataFilter = data.filter((movie) => movie.genres?.length > 0);
+
+      // Сохраняем полный список
+      setAllMovies(dataFilter);
+
+      // Показываем полный список
+      setMovies(dataFilter);
+
+      // Данные для карусели
+      setCarusel(data);
+
+      // После загрузки возвращаемся на первую страницу
+      setCurrentPage(1);
     } catch (err) {
-      console.log(err);
+      console.error("Ошибка загрузки фильмов:", err);
+    } finally {
+      // В любом случае убираем skeleton
+      setLoads(false);
     }
   };
 
-  // getCarusel
+  // =========================
+  // AUTO ROUTES
+  // =========================
 
   const autoRouts = () => {
     setTimeout(() => {
       setStatus(null);
+
       navigate("/");
+
       setForms({
         name: "",
         email: "",
@@ -76,23 +107,30 @@ function AuthProvider({ children }) {
     }, 2500);
   };
 
-  // register
+  // =========================
+  // REGISTER
+  // =========================
+
   const register = async (e) => {
     e.preventDefault();
 
     if (!forms.name || !forms.password || !forms.email) {
       setStatus("Заполните все поля!");
+
       setTimeout(() => {
         setStatus(null);
       }, 2500);
+
       return;
     }
 
     if (forms.password.length < 6) {
-      setStatus("Пароль должин быть минимум 6 символов!");
+      setStatus("Пароль должен быть минимум 6 символов!");
+
       setTimeout(() => {
         setStatus(null);
       }, 2500);
+
       return;
     }
 
@@ -112,11 +150,14 @@ function AuthProvider({ children }) {
         setStatus(data.msg);
       } else {
         setStatus(data.msg);
+
         autoRouts();
+
         setOpenLogout(false);
       }
 
       setUser(data.user);
+
       fetchCurrentUser();
     } catch (err) {
       console.log(err);
@@ -127,20 +168,26 @@ function AuthProvider({ children }) {
     }
   };
 
-  // login
+  // =========================
+  // LOGIN
+  // =========================
+
   const login = async (e) => {
     e.preventDefault();
 
     if (!forms.email || !forms.password) {
       setStatus("Заполните все поля!");
+
       setTimeout(() => {
         setStatus(null);
       }, 2500);
+
       return;
     }
 
     if (forms.password.length < 6) {
-      setStatus("Пароль должин быть минимум 6 символов!");
+      setStatus("Пароль должен быть минимум 6 символов!");
+
       setTimeout(() => {
         setStatus(null);
       }, 3000);
@@ -162,25 +209,34 @@ function AuthProvider({ children }) {
 
       if (res.ok) {
         setStatus(dataUser.msg);
+
         fetchCurrentUser();
+
         setUser(dataUser);
+
         setOpenLogout(false);
+
         autoRouts();
       } else {
         setStatus(dataUser.msg);
+
         setTimeout(() => {
           setStatus(null);
         }, 2500);
       }
     } catch (err) {
       console.log(err);
+
       setTimeout(() => {
         setStatus(null);
       }, 2500);
     }
   };
 
-  // middleware
+  // =========================
+  // CURRENT USER
+  // =========================
+
   const fetchCurrentUser = async () => {
     try {
       const res = await fetch("http://localhost:5000/me", {
@@ -194,14 +250,19 @@ function AuthProvider({ children }) {
       }
 
       const data = await res.json();
+
       setUser(data.user);
     } catch (err) {
       console.error(err);
+
       setUser(null);
     }
   };
 
-  // logout
+  // =========================
+  // LOGOUT
+  // =========================
+
   const logout = async () => {
     try {
       const res = await fetch("http://localhost:5000/logout", {
@@ -213,6 +274,7 @@ function AuthProvider({ children }) {
 
       if (res.ok) {
         setUser(null);
+
         console.log(data.msg);
       }
     } catch (err) {
@@ -220,77 +282,98 @@ function AuthProvider({ children }) {
     }
   };
 
-  // searchMovie
-  const searchMovie = async (genre) => {
+  // =========================
+  // SEARCH BY GENRE
+  // =========================
+
+  const searchMovie = (genre) => {
     if (!genre) {
-      getMovies();
-    }
-
-    setLoads(true);
-
-    try {
-      const res = await fetch(
-        `http://localhost:5000/search?q=${encodeURIComponent(genre)}`
-      );
-
-      const data = await res.json();
-      setTimeout(() => {
-        setMovies(data);
-        setLoads(false);
-      }, 1500);
-
+      setMovies(allMovies);
       setCurrentPage(1);
-
-      localStorage.setItem("currentPage", 1);
-    } catch (err) {
-      console.log(err);
+      return;
     }
+
+    const findMovies = allMovies.filter((movie) => movie.genres[0] === genre);
+    
+    setMovies(findMovies);
+    setCurrentPage(1);
   };
 
-  // footerInfo
+  // =========================
+  // FOOTER INFO
+  // =========================
+
   const getFooterInfo = async () => {
     try {
       const res = await fetch("http://localhost:5000/footerinfo");
 
       const dataFooter = await res.json();
+
       setFooterInfo(dataFooter);
     } catch (err) {
       console.log(err);
     }
   };
 
+  // =========================
+  // INITIAL LOAD
+  // =========================
+
   useEffect(() => {
     getMovies();
-    fetchCurrentUser();
-    getFooterInfo();
+
+    // fetchCurrentUser();
+    // getFooterInfo();
   }, []);
+
+  // =========================
+  // CONTEXT
+  // =========================
 
   const value = {
     forms,
     setForms,
+
     user,
     setUser,
+
     status,
+
     register,
     login,
     logout,
+
     openLogout,
     setOpenLogout,
+
     query,
     setQuery,
+
     searchMovie,
+
     movies,
+    setMovies,
+
+    allMovies,
+
     carusel,
+
     currentPage,
     setCurrentPage,
+
     loads,
+
     footerInfo,
+
     comments,
     setComments,
+
     formComments,
     setFormComments,
+
     openComments,
     setOpenComments,
+
     navigate,
   };
 

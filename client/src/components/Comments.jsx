@@ -32,7 +32,7 @@ function Comments() {
   };
 
   useEffect(() => {
-    getComments();
+    // getComments();
   }, []);
 
   // addComments

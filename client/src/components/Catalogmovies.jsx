@@ -8,11 +8,11 @@ function Catalogmovies() {
     { genre: "Драма", genredb: "Drama" },
     { genre: "Криминал", genredb: "Crime" },
     { genre: "Боевик", genredb: "Action" },
-    { genre: "Научная фантастика", genredb: "Sci-Fi" },
+    { genre: "Комедия", genredb: "Comedy" },
     { genre: "Романтика", genredb: "Romance" },
     { genre: "Приключения", genredb: "Adventure" },
-    { genre: "Анимация", genredb: "Animation" },
-    { genre: "Фэнтези", genredb: "Fantasy" },
+    { genre: "Ужасы", genredb: "Horror" },
+    { genre: "Военые", genredb: "War" },
   ];
 
   return (
